@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: chores-app
+    runtime: node
+    plan: free
+    buildCommand: npm --prefix frontend install && npm --prefix frontend run build && npm --prefix backend install
+    startCommand: npm --prefix backend start
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
